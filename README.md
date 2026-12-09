@@ -1,6 +1,6 @@
-# 🎬 anime-upscale
-
 <div align="center">
+
+# 🎬 anime_upscale
 
 **Anime video pipeline: descale → deband → AI-upscale → RIFE interpolation → x265 encode — every stage optional, one TOML config, zero env vars.**
 
@@ -12,8 +12,8 @@ A research-backed VapourSynth pipeline assembled as one in-process graph: spandr
 [![uv](https://img.shields.io/badge/uv-managed-DE5FE9?style=for-the-badge&logo=uv&logoColor=white)](https://docs.astral.sh/uv/)
 [![Ruff](https://img.shields.io/badge/Ruff-ALL-261230?style=for-the-badge&logo=ruff&logoColor=white)](https://docs.astral.sh/ruff/)
 [![ty + pytest](https://img.shields.io/badge/ty%20%2B%20pytest-green?style=for-the-badge&logo=pytest&logoColor=white)](https://docs.astral.sh/ty/)
-[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://docs.docker.com/compose/)
 
+[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)](https://docs.docker.com/compose/)
 [![ffmpeg](https://img.shields.io/badge/ffmpeg-libx265_10--bit-3E9A22?style=flat-square&logo=ffmpeg&logoColor=white)](https://ffmpeg.org/)
 [![TensorRT](https://img.shields.io/badge/TensorRT-T4_optional-76B900?style=flat-square&logo=nvidia&logoColor=white)](https://docs.nvidia.com/deeplearning/tensorrt/)
 [![Kaggle](https://img.shields.io/badge/Kaggle-Notebooks-20BEFF?style=flat-square&logo=kaggle&logoColor=white)](https://www.kaggle.com/docs/notebooks)
@@ -42,6 +42,7 @@ A research-backed VapourSynth pipeline assembled as one in-process graph: spandr
 - [Testing](#-testing)
 - [Limitations](#-limitations)
 - [Security](#-security)
+- [License](#-license)
 
 ---
 
@@ -359,3 +360,9 @@ Commits follow Conventional Commits; every behavior change lands with tests firs
 - **Adaptive TLS + DoH pinning** — DNS resolution goes strictly through the DoH ladder (dns.google → 8.8.8.8 → 1.1.1.1), never the system resolver; that anchor is never downgraded. On TLS-intercepting networks the last-mile gofile request retries once without the certificate check, with a loud warning every run; `strict_tls = true` disables the adaptation entirely.
 - **Zero env vars** — every setting lives in `config.toml` + CLI flags; no secrets travel through the environment, and notebook cells carry no credentials by design.
 - **No secrets in the repository** — the `[upload.gofile]` token ships empty (anonymous upload by default); the guest token is runtime state under the user's state dir.
+
+---
+
+## 📄 License
+
+MIT — see [LICENSE](LICENSE). © 2026 4q4r.
