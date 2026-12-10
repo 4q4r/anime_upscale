@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎬 anime_upscale
+<h1>🎬 anime_upscale</h1>
 
 **Anime video pipeline: descale → deband → AI-upscale → RIFE interpolation → x265 encode — every stage optional, one TOML config, zero env vars.**
 
